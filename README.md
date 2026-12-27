@@ -1,5 +1,7 @@
 # Bütçem — Kişisel Bütçe Takibi
 
+**Ömer Rüstem Kılıçarslan**, 425848 · [Demo videosu](https://youtu.be/e0admGusll8) · [Rapor](docs/RAPOR.pdf)
+
 WP (IST4017) dönem projesi, **Proje 5**. Kullanıcılar hesaplarını (nakit, banka, kredi) tanımlar, gelir ve giderlerini kategorilere göre kaydeder, kategori başına aylık bütçe sınırı koyup doluluğunu izler. Verinin tamamı kişiseldir: bir kullanıcı başkasının tek bir kaydını bile göremez. Yönetici yalnız varsayılan kategorileri yönetir ve anonim sayıları görür.
 
 **Yığın:** React 19 + TypeScript (Vite, react-router) · düz CSS (Flexbox/Grid) · Python 3.12 + FastAPI + Pydantic 2 · SQLAlchemy 2 (`select()`) + SQLite · bcrypt + PyJWT + OAuth2 password akışı + pydantic-settings · pytest + TestClient.
@@ -26,7 +28,7 @@ butce-takibi/
 │       ├── bilesenler/     Yerlesim, KorumaliRota, ButceCubugu, AySecici, Sayfalama, Durumlar
 │       ├── sayfalar/       10 sayfa
 │       └── yardimcilar/    para.ts (kuruş ↔ TL), tarih.ts
-└── docs/                   rapor (ara sürüm) ve ekran görüntüleri
+└── docs/                   rapor (PDF) ve ekran görüntüleri
 ```
 
 ## Kurulum
@@ -134,7 +136,7 @@ Sayfa yenilendiğinde oturum korunur (token `localStorage`'da, açılışta `/au
 
 | Madde | Durum | Nasıl denenir |
 |---|---|---|
-| E1 Güvenlik sertleştirme | Kısmen | Giriş hız sınırlama (`test_giris_hiz_sinirlamasi_429`), güvenlik başlıkları (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`), hesap silinince işlemleri silinir (`test_hesap_silinince_islemleri_silinir`). Tehdit modeli `docs/RAPOR_TASLAGI.md` içinde. |
+| E1 Güvenlik sertleştirme | Kısmen | Giriş hız sınırlama (`test_giris_hiz_sinirlamasi_429`), güvenlik başlıkları (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`), hesap silinince işlemleri silinir (`test_hesap_silinince_islemleri_silinir`). Tehdit modeli `docs/RAPOR.pdf` içinde. |
 | E3 SQL ile toplama | Kısmen | Bütçe tekilliği bileşik `UniqueConstraint` ile veritabanında da korunur. Aylık rapor ise Z7 gereği Python'da toplanır. |
 | E4 CSV dışa aktarma | Var | İşlemler sayfasında "CSV indir" ya da `GET /islemler/disa-aktar` (`test_csv_disa_aktarma`). İçe aktarma yok. |
 | E2, E5 | Yok | — |
