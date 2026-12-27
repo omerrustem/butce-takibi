@@ -1,0 +1,19 @@
+# Gizli bilgi ve veritabanı depoya girmez (O10)
+.env
+*.db
+*.db-journal
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Sistem
+.DS_Store
